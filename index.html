@@ -842,7 +842,8 @@
         const SAVE_VERSION = 2;
 
         const CHARACTER_ICONS_DIR = "character_icons/";
-        // Full-character event art. Only the upper two thirds are used for the event icon.
+        // Full-character event art. Only the upper third is used for the event icon,
+        // cropped around the character's head (every file in the folder, no exceptions).
         const CHARACTER_EVENT_ICONS_DIR = "character_event_icons/";
 
         // Fallback list for the Character Event picker, used when
@@ -1811,11 +1812,9 @@
 
         async function applyEventCharacterIcon(file) {
             const requestId = ++eventIconRequest;
-            // Mill Wakaba's portrait is used as it is: the whole picture, no square crop.
-            const uncropped = String(file).replace(/\.[^.]+$/, "").toLowerCase() === "mill_wakaba";
-            const cropped = uncropped
-                ? CHARACTER_EVENT_ICONS_DIR + file
-                : await cropEventIconTopThird(CHARACTER_EVENT_ICONS_DIR + file);
+            // Every event art file gets the same upper-third crop, so the icon shows
+            // the character's head however the picture is framed.
+            const cropped = await cropEventIconTopThird(CHARACTER_EVENT_ICONS_DIR + file);
             if (requestId !== eventIconRequest) return; // a newer pick won
 
             setEventImage(cropped, file);
