@@ -697,7 +697,7 @@
                 <label for="eventIconSearch" style="margin:0;">Character Event</label>
                 <span class="picker-count" id="eventIconPickerCount" aria-live="polite"></span>
             </div>
-            <p class="picker-hint">Pick one character: the upper third of her event art fills the icon (gold frame unchanged) and she is added as a talker with her chat icon.</p>
+            <p class="picker-hint">Pick one character: the upper half of her event art fills the icon (gold frame unchanged) and she is added as a talker with her chat icon.</p>
             <input type="text" id="eventIconSearch" placeholder="Search characters..." aria-label="Search characters for the event icon" oninput="scheduleEventIconSearch()">
             <div class="icon-picker event-icon-picker" id="eventIconPicker"></div>
             <div class="icon-picker-empty" id="eventIconPickerEmpty" style="display:none;">No characters found.</div>
@@ -842,7 +842,7 @@
         const SAVE_VERSION = 2;
 
         const CHARACTER_ICONS_DIR = "character_icons/";
-        // Full-character event art. Only the upper third is used for the event icon,
+        // Full-character event art. Only the upper half is used for the event icon,
         // cropped around the character's head (every file in the folder, no exceptions).
         const CHARACTER_EVENT_ICONS_DIR = "character_event_icons/";
 
@@ -1728,17 +1728,17 @@
 
         const scheduleEventIconSearch = debounce(() => renderEventIconPicker(), 150);
 
-        // The event art is a full character, so keep only the upper third: a
+        // The event art is a full character, so keep only the upper half: a
         // square crop centred inside that area. The square frame is filled without
         // squashing her, and the gold border is untouched.
-        function cropEventIconTopThird(src) {
+        function cropEventIconTopHalf(src) {
             return new Promise((resolve) => {
                 const img = new Image();
                 img.onload = () => {
                     try {
                         const w = img.naturalWidth || img.width;
                         const h = img.naturalHeight || img.height;
-                        const cropHeight = Math.max(1, Math.floor(h / 3));
+                        const cropHeight = Math.max(1, Math.floor(h / 2));
                         const side = Math.min(w, cropHeight);
                         const sx = Math.max(0, (w - side) / 2);
                         const canvas = document.createElement("canvas");
@@ -1814,7 +1814,7 @@
             const requestId = ++eventIconRequest;
             // Every event art file gets the same upper-third crop, so the icon shows
             // the character's head however the picture is framed.
-            const cropped = await cropEventIconTopThird(CHARACTER_EVENT_ICONS_DIR + file);
+            const cropped = await cropEventIconTopHalf(CHARACTER_EVENT_ICONS_DIR + file);
             if (requestId !== eventIconRequest) return; // a newer pick won
 
             setEventImage(cropped, file);
