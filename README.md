@@ -89,8 +89,8 @@ Both `icons.json` files are convenience catalogues: if they cannot be fetched, t
 - **One long page.** Exports render the preview at a fixed width, so a very long log becomes one tall image or PDF page rather than paginated pages.
 - **The save picker is Chromium-only.** Other browsers fall back to a regular download; the file still lands where your browser puts downloads.
 - **Character Event variations.** Outfit variations of the same character (Summer, Wedding, New Year and so on) share her chat icon and her name in the talker list.
-- **Search-only characters.** Mill Wakaba is hidden from both pickers (and from the Character Event list) until the search box names her: `Mill`, `Wakaba`, `Mill Wakaba`, `Osaichi`, `George` or `Osaichi George`, typed in full and case-insensitive (partial words such as `wak` or `osa` keep her hidden). Her event portrait is cropped like every other one.
-- **Character Event crops are automatic.** Every file in `character_event_icons/` (Mill Wakaba included) is cut to a square from the top of the art down to her shoulders, so the icon shows her head and shoulders. Art framed differently may crop awkwardly — upload a manual event image for those cases.
+- **Search-only characters.** Mill Wakaba is hidden from both pickers (and from the Character Event list) until the search box names her: `Mill`, `Wakaba`, `Mill Wakaba`, `Osaichi`, `George` or `Osaichi George`, typed in full and case-insensitive (partial words such as `wak` or `osa` keep her hidden). Her event portrait is used whole, without the upper-third crop.
+- **Character Event crops are automatic.** The artwork is cut to a square inside its upper third, so art framed differently may crop awkwardly — upload a manual event image for those cases.
 - **No tests or build tooling.** There is nothing to install; the app is a single HTML file plus local assets.
 
 ## Credits
