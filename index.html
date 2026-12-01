@@ -191,6 +191,9 @@
             line-height: 1.15;
             text-align: center;
             word-break: break-word;
+            /* The picker item is a <button>, whose white text would vanish on the
+               light card, so names are black here. */
+            color: #000;
         }
         .icon-picker-item mark { background: #ffe680; color: inherit; padding: 0; }
         .icon-picker-empty { font-size: 0.85rem; font-style: italic; margin-top: 8px; }
@@ -444,9 +447,9 @@
             font-weight: 800;
             margin-bottom: 8px;
             padding-bottom: 8px;
-            border-bottom: 1px solid #e8e8e8; /* Adds the dividing line */
+            border-bottom: 1px solid #e8e8e8;
             color: var(--text-color);
-	    flex-shrink: 0; /* Prevents the name block from collapsing or shifting */
+	    flex-shrink: 0;
 	    justify-content: flex-start;
         }
 
@@ -465,7 +468,7 @@
             line-height: 1.4;
 	    width: 100%;
 	    box-sizing: border-box;
-	    min-height: 100px; /* Change this value to your preferred starting height */
+	    min-height: 100px;
             display: flex;
             flex-direction: column;
 	    justify-content: flex-start;
@@ -587,30 +590,29 @@
         /* --- X (TWITTER) LINK --- */
         /* Lives outside #previewContainer and is hidden during export,
            so it never shows up in the exported PNG / JPG / PDF. */
-.x-link,
-.discord-link {
-    position: fixed;
-    right: 16px;
-    bottom: 16px;
-    z-index: 60;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: rgba(38, 30, 20, 0.92);
-    color: #fff;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
-    transition: 0.2s;
-}
-.x-link:hover { background: #000; transform: translateY(-2px); }
-.x-link svg { width: 20px; height: 20px; fill: currentColor; }
+        .x-link {
+            position: fixed;
+            right: 16px;
+            bottom: 16px;
+            z-index: 60;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(38, 30, 20, 0.92);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+            transition: 0.2s;
+        }
+        .x-link:hover { background: #000; transform: translateY(-2px); }
+        .x-link svg { width: 20px; height: 20px; fill: currentColor; }
 
-/* Sits 8px above the X button (16px + 40px + 8px) */
-.discord-link { bottom: 64px; }
-.discord-link:hover { background: #5865F2; transform: translateY(-2px); }
-.discord-link svg { width: 22px; height: 22px; fill: currentColor; }
+        /* --- DISCORD LINK --- */
+        /* Sits one slot above the X link and is hidden from exports too. */
+        .discord-link { bottom: 64px; }
+        .discord-link:hover { background: #5865f2; }
 
         /* Touch / narrow screens: message actions stay reachable */
         @media (max-width: 1100px) {
@@ -626,6 +628,42 @@
                 margin-left: auto;
             }
             .icon-picker { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        /* --- PHONES --- */
+        /* Stacked panels and a chat log that shrinks to the screen: no sideways
+           scrolling, no clipped bubbles, and 16px inputs so browsers do not zoom. */
+        @media (max-width: 540px) {
+            body { padding: 10px; gap: 14px; }
+            .controls { padding: 14px; }
+            .tabs { top: 0; margin-top: 0; }
+            .tab { padding: 8px 12px; }
+            .icon-picker { gap: 6px; }
+            input[type="text"], input[type="number"], select, .editor { font-size: 16px; }
+            .character-entry { flex-wrap: wrap; }
+            .character-entry input[type="file"] { flex: 1 1 100%; width: 100%; }
+
+            .preview-wrapper { width: 100%; }
+            .white-card-wrapper { margin: 10px; height: 68vh; min-height: 380px; flex: none; }
+            .chat-body { padding: 10px; gap: 12px; min-height: 0; }
+            .message-row { gap: 8px; flex-wrap: wrap; }
+            /* Action buttons drop under the bubble instead of squeezing it */
+            .message-actions { order: 3; flex: 1 1 100%; justify-content: flex-end; margin: 0; }
+            .message-row.narration { margin-left: 0; }
+            .message-content { width: auto; flex: 1 1 0; min-width: 0; }
+            .message-bubble { padding: 10px 12px; font-size: 0.95rem; min-height: 80px; }
+            .message-name { font-size: 0.95rem; margin-bottom: 6px; padding-bottom: 6px; }
+            .event-header { padding-left: 70px; padding-right: 8px; }
+            .event-image, .event-image-placeholder { width: 52px; height: 52px; }
+            .event-title-text { font-size: 0.9rem; }
+            .x-link { width: 36px; height: 36px; right: 10px; bottom: 10px; } .discord-link { bottom: 54px; }
+        }
+        @media (max-width: 400px) {
+            .icon-picker { grid-template-columns: repeat(2, 1fr); }
+            .message-avatar-container, .message-avatar { width: 58px; }
+            .message-avatar { height: 58px; }
+            .event-header { padding-left: 62px; }
+            .event-image, .event-image-placeholder { width: 46px; height: 46px; }
         }
     </style>
 </head>
@@ -659,6 +697,7 @@
                 <label for="eventIconSearch" style="margin:0;">Character Event</label>
                 <span class="picker-count" id="eventIconPickerCount" aria-live="polite"></span>
             </div>
+            <p class="picker-hint">Pick one character: the upper third of her event art fills the icon (gold frame unchanged) and she is added as a talker with her chat icon.</p>
             <input type="text" id="eventIconSearch" placeholder="Search characters..." aria-label="Search characters for the event icon" oninput="scheduleEventIconSearch()">
             <div class="icon-picker event-icon-picker" id="eventIconPicker"></div>
             <div class="icon-picker-empty" id="eventIconPickerEmpty" style="display:none;">No characters found.</div>
@@ -762,14 +801,14 @@
 
     <!-- Page-only credit link: kept outside #previewContainer (and hidden via
          EXPORT_CSS) so it is never included in the exported logs. -->
-<a class="discord-link" href="https://discord.gg/rMR2REBbXj" target="_blank" rel="noopener noreferrer"
-   title="Join our Discord server" aria-label="Open the Discord server in a new tab">
-    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z" />
-    </svg>
-</a>
-	
-	<a class="x-link" href="https://x.com/Detarame247" target="_blank" rel="noopener noreferrer"
+    <a class="x-link discord-link" href="https://discord.gg/rMR2REBbXj" target="_blank" rel="noopener noreferrer"
+       title="Join the Discord server" aria-label="Join the Discord server in a new tab">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.099.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z" />
+        </svg>
+    </a>
+
+    <a class="x-link" href="https://x.com/Detarame247" target="_blank" rel="noopener noreferrer"
        title="Follow @Detarame247 on X" aria-label="Open @Detarame247 on X in a new tab">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
@@ -788,7 +827,7 @@
         let charCount = 0;
         let characters = [];
         let messages = [];
-        let nextMsgId = 1;                 // incrementing id: no more Date.now() collisions
+        let nextMsgId = 1;
         let selectedTalkerId = "narration"; // survives re-renders
         let activeIconFile = null;
         let activeEventIconFile = null;   // character_event_icons file currently used as the event icon
@@ -809,148 +848,414 @@
         // Fallback list for the Character Event picker, used when
         // character_event_icons/icons.json cannot be fetched.
         let CHARACTER_EVENT_ICONS = [
+            "admire_groove.png",
             "admire_vega.png",
+            "admire_vega_christmas.png",
             "agnes_digital.png",
+            "agnes_digital_halloween.png",
             "agnes_tachyon.png",
+            "agnes_tachyon_alt_version.png",
+            "agnes_tachyon_summer.png",
             "air_groove.png",
+            "air_groove_halloween.png",
+            "air_groove_wedding.png",
+            "air_messiah.png",
             "air_shakur.png",
+            "air_shakur_halloween.png",
+            "almond_eye.png",
             "aston_machan.png",
+            "aston_machan_valentine.png",
             "bamboo_memory.png",
+            "bamboo_memory_summer_trip.png",
+            "believe.png",
+            "biko_pegasus.png",
             "biwa_hayahide.png",
+            "biwa_hayahide_christmas.png",
+            "biwa_hayahide_mecha.png",
+            "bubble_gum_fellow.png",
+            "bubble_gum_fellow_new_year.png",
+            "buena_vista.png",
+            "calstone_light_o.png",
+            "cesario.png",
+            "cesario_wedding.png",
+            "cheval_grand.png",
+            "cheval_grand_summer.png",
+            "chrono_genesis.png",
             "copano_rickey.png",
+            "copano_rickey_parade.png",
+            "curren_bouquetdor.png",
             "curren_chan.png",
+            "curren_chan_wedding.png",
+            "daiichi_ruby.png",
+            "daiichi_ruby_ballroom.png",
             "daitaku_helios.png",
+            "daitaku_helios_ballroom.png",
             "daiwa_scarlet.png",
+            "daiwa_scarlet_christmas.png",
+            "daiwa_scarlet_shuntaisai.png",
+            "dantsu_flame.png",
+            "daring_heart.png",
+            "daring_tact.png",
+            "dream_journey.png",
+            "dream_journey_christmas.png",
+            "duramente.png",
+            "duramente_halloween.png",
+            "durandal.png",
             "eishin_flash.png",
+            "eishin_flash_summer_trip.png",
+            "eishin_flash_valentine.png",
             "el_condor_pasa.png",
+            "el_condor_pasa_fantasy.png",
+            "epiphaneia.png",
+            "espoir_city.png",
+            "fenomeno.png",
+            "fenomeno_5_5th_anni.png",
             "fine_motion.png",
+            "fine_motion_tracen_ken.png",
+            "fine_motion_wedding.png",
             "fuji_kiseki.png",
+            "fuji_kiseki_ballroom.png",
+            "fuji_kiseki_cheerleader.png",
+            "furioso.png",
+            "fusaichi_pandora.png",
+            "fusaichi_pandora_summer.png",
+            "gentildonna.png",
+            "gentildonna_wedding.png",
+            "gold_city.png",
+            "gold_city_deserted_island.png",
+            "gold_city_festival.png",
             "gold_ship.png",
+            "gold_ship_project_larc.png",
+            "gold_ship_summer.png",
+            "gran_alegria.png",
             "grass_wonder.png",
+            "grass_wonder_fantasy.png",
+            "grass_wonder_new_year.png",
             "haru_urara.png",
+            "haru_urara_new_year.png",
             "hishi_akebono.png",
+            "hishi_akebono_halloween.png",
             "hishi_amazon.png",
+            "hishi_amazon_wedding.png",
+            "hishi_miracle.png",
+            "hishi_miracle_autumn.png",
             "hokko_tarumae.png",
+            "hokko_tarumae_summer_trip.png",
+            "ikuno_dictus.png",
+            "ikuno_dictus_new_year.png",
             "inari_one.png",
+            "inari_one_festival.png",
             "ines_fujin.png",
+            "ines_fujin_deserted_island.png",
+            "ines_fujin_valentine.png",
+            "jungle_pocket.png",
+            "jungle_pocket_cheerleader.png",
+            "k_s_miracle.png",
+            "k_s_miracle_autumn.png",
+            "katsuragi_ace.png",
+            "katsuragi_ace_new_year.png",
             "kawakami_princess.png",
+            "kawakami_princess_festival.png",
             "king_halo.png",
+            "king_halo_cheerleader.png",
+            "king_halo_wedding.png",
+            "kiseki.png",
             "kitasan_black.png",
+            "kitasan_black_anime_collab.png",
+            "kitasan_black_new_year.png",
+            "loves_only_you.png",
+            "loves_only_you_beyond_dreams.png",
+            "lucky_lilac.png",
             "manhattan_cafe.png",
+            "manhattan_cafe_valentine.png",
+            "manhattan_cafe_wedding.png",
             "maruzensky.png",
+            "maruzensky_new_year.png",
+            "maruzensky_summer.png",
+            "marvelous_sunday.png",
+            "marvelous_sunday_halloween.png",
             "matikanefukukitaru.png",
+            "matikanefukukitaru_full_armor.png",
             "matikanetannhauser.png",
+            "matikanetannhauser_sports_festival.png",
             "mayano_top_gun.png",
+            "mayano_top_gun_halloween.png",
+            "mayano_top_gun_wedding.png",
             "meisho_doto.png",
+            "meisho_doto_halloween.png",
             "mejiro_ardan.png",
+            "mejiro_ardan_ballroom.png",
             "mejiro_bright.png",
+            "mejiro_bright_christmas.png",
+            "mejiro_bright_summer.png",
             "mejiro_dober.png",
+            "mejiro_dober_camping.png",
             "mejiro_mcqueen.png",
+            "mejiro_mcqueen_anime_collab.png",
+            "mejiro_mcqueen_summer.png",
             "mejiro_palmer.png",
+            "mejiro_palmer_christmas.png",
+            "mejiro_ramonu.png",
+            "mejiro_ramonu_wedding.png",
             "mejiro_ryan.png",
+            "mejiro_ryan_valentine.png",
             "mihono_bourbon.png",
+            "mihono_bourbon_valentine.png",
+            "mill_wakaba.png",
+            "mr_c_b.png",
+            "mr_c_b_new_year.png",
             "nakayama_festa.png",
+            "nakayama_festa_christmas.png",
             "narita_brian.png",
+            "narita_brian_blaze.png",
             "narita_taishin.png",
+            "narita_taishin_mecha.png",
+            "narita_taishin_steampunk.png",
+            "narita_top_road.png",
+            "narita_top_road_christmas.png",
+            "narita_top_road_tracen_ken.png",
+            "neo_universe.png",
+            "neo_universe_autumn.png",
             "nice_nature.png",
+            "nice_nature_cheerleader.png",
+            "nice_nature_new_year.png",
             "nishino_flower.png",
+            "nishino_flower_wedding.png",
+            "no_reason.png",
+            "north_flight.png",
+            "north_flight_ballroom.png",
             "oguri_cap.png",
+            "oguri_cap_anime_collab.png",
+            "oguri_cap_christmas.png",
+            "orfevre.png",
+            "phalaenopsis.png",
+            "red_desire.png",
+            "rhein_kraft.png",
+            "rhein_kraft_fairytale.png",
             "rice_shower.png",
+            "rice_shower_great_food_festival.png",
+            "rice_shower_halloween.png",
+            "rose_kingdom.png",
+            "royce_and_royce.png",
+            "rulership.png",
             "sakura_bakushin_o.png",
+            "sakura_bakushin_o_ballroom.png",
+            "sakura_bakushin_o_sports_festival.png",
             "sakura_chiyono_o.png",
+            "sakura_chiyono_o_ballroom.png",
+            "sakura_laurel.png",
+            "sakura_laurel_new_year.png",
+            "satono_crown.png",
+            "satono_crown_summer.png",
             "satono_diamond.png",
+            "satono_diamond_new_year.png",
+            "satono_diamond_project_larc.png",
             "seeking_the_pearl.png",
+            "seeking_the_pearl_halloween.png",
             "seiun_sky.png",
+            "seiun_sky_ballroom.png",
+            "seiun_sky_summer.png",
             "shinko_windy.png",
+            "shinko_windy_5_5th_anni.png",
             "silence_suzuka.png",
+            "silence_suzuka_summer.png",
+            "sirius_symboli.png",
+            "sirius_symboli_the_twinkle_legends.png",
             "smart_falcon.png",
+            "smart_falcon_grand_concert.png",
+            "smart_falcon_parade.png",
+            "sounds_of_earth.png",
+            "sounds_of_earth_valentine.png",
             "special_week.png",
+            "special_week_commander.png",
+            "special_week_summer.png",
+            "stay_gold.png",
+            "still_in_love.png",
             "super_creek.png",
+            "super_creek_halloween.png",
+            "super_creek_warfare.png",
             "sweep_tosho.png",
+            "sweep_tosho_wedding.png",
+            "symboli_kris_s.png",
+            "symboli_kris_s_halloween.png",
             "symboli_rudolf.png",
+            "symboli_rudolf_festival.png",
+            "symboli_rudolf_halloween.png",
             "taiki_shuttle.png",
+            "taiki_shuttle_camping.png",
+            "taiki_shuttle_valentine.png",
             "tamamo_cross.png",
+            "tamamo_cross_festival.png",
+            "tanino_gimlet.png",
+            "tanino_gimlet_ballroom.png",
+            "tap_dance_city.png",
+            "tap_dance_city_ballroom.png",
             "tm_opera_o.png",
+            "tm_opera_o_new_year.png",
             "tokai_teio.png",
+            "tokai_teio_anime_collab.png",
+            "tokai_teio_festival.png",
             "tosen_jordan.png",
+            "tosen_jordan_halloween.png",
+            "tosen_jordan_summer_trip.png",
+            "transcend.png",
+            "transcend_onsen.png",
+            "tsurumaru_tsuyoshi.png",
+            "twin_turbo.png",
+            "verxina.png",
+            "victoire_pisa.png",
+            "vivlos.png",
+            "vivlos_summer.png",
             "vodka.png",
+            "vodka_christmas.png",
+            "win_variation.png",
             "winning_ticket.png",
+            "winning_ticket_steampunk.png",
+            "winning_ticket_u_a_f.png",
             "wonder_acute.png",
+            "wonder_acute_onsen.png",
             "yaeno_muteki.png",
+            "yaeno_muteki_warfare.png",
             "yamanin_zephyr.png",
+            "yamanin_zephyr_valentine.png",
             "yukino_bijin.png",
+            "yukino_bijin_shuntaisai.png",
+            "yukino_bijin_valentine.png",
             "zenno_rob_roy.png",
+            "zenno_rob_roy_autumn.png",
         ];
 
         // Fallback list, used when character_icons/icons.json cannot be fetched
         // (for example when the page is opened straight from the file system).
         let CHARACTER_ICONS = [
+            "admire_groove.png",
             "admire_vega.png",
             "agnes_digital.png",
             "agnes_tachyon.png",
             "air_groove.png",
+            "air_missiah.png",
             "air_shakur.png",
+            "almond_eye.png",
             "aoi_kiryuin.png",
             "aston_machan.png",
+            "azuma.png",
             "bamboo_memory.png",
+            "beauty_anshinzawa.png",
+            "believe.png",
             "biko_pegasus.png",
             "bitter_glasse.png",
             "biwa_hayahide.png",
+            "blast_onepiece.png",
+            "bubble_gum_fellow.png",
+            "buena_vista.png",
+            "byerley_turk.png",
+            "calstone_light_o.png",
+            "casario.png",
+            "casino_drive.png",
+            "cheval_grand.png",
+            "chrono_genesis.png",
             "copano_rickey.png",
+            "curren_bounquetd_or.png",
             "curren_chan.png",
             "daiichi_ruby.png",
             "daitaku_helios.png",
             "daiwa_scarlet.png",
+            "dantsu_flame.png",
+            "daring_heart.png",
+            "daring_tact.png",
+            "darley_arabian.png",
+            "dream_journey.png",
+            "duramente.png",
+            "durandal.png",
+            "efforia.png",
             "eishin_flash.png",
             "el_condor_pasa.png",
+            "epiphaneia.png",
+            "espoir_city.png",
             "etsuko_otonashi.png",
+            "fenomeno.png",
             "fine_motion.png",
+            "forever_young.png",
             "fuji_kiseki.png",
+            "furioso.png",
+            "fusaichi_pandora.png",
+            "gentildonna.png",
+            "godolphin_barb.png",
             "gold_city.png",
             "gold_ship.png",
+            "gran_alegria.png",
             "grass_wonder.png",
+            "haiseiko.png",
             "happy_meek.png",
             "haru_urara.png",
             "hishi_akebono.png",
             "hishi_amazon.png",
+            "hishi_miracle.png",
             "hokko_tarumae.png",
             "ikuno_dictus.png",
             "inari_one.png",
             "ines_fujin.png",
+            "jungle_pocket.png",
             "k_s_miracle.png",
+            "katsuragi_ace.png",
             "kawakami_princess.png",
             "king_halo.png",
+            "kiseki.png",
             "kitasan_black.png",
+            "kiyoko_hoshina.png",
             "light_hello.png",
             "little_cocon.png",
+            "logotype.png",
+            "loves_only_you.png",
+            "lucky_lilac.png",
             "manhattan_cafe.png",
+            "marche_lorraine.png",
             "maruzensky.png",
             "marvelous_sunday.png",
             "matikanefukukitaru.png",
             "matikanetannhauser.png",
             "mayano_top_gun.png",
+            "mei_satake.png",
             "meisho_doto.png",
             "mejiro_ardan.png",
             "mejiro_bright.png",
             "mejiro_dober.png",
             "mejiro_mcqueen.png",
             "mejiro_palmer.png",
+            "mejiro_ramonu.png",
             "mejiro_ryan.png",
             "mihono_bourbon.png",
+            "mill_wakaba.png",
+            "montjeu.png",
             "mr_c_b.png",
             "nakayama_festa.png",
             "narita_brian.png",
             "narita_taishin.png",
             "narita_top_road.png",
+            "neo_universe.png",
             "nice_nature.png",
             "nishino_flower.png",
+            "no_reason.png",
+            "north_fligh.png",
             "oguri_cap.png",
+            "orfevre.png",
+            "phalaenopsis.png",
+            "red_desire.png",
+            "rhein_kraft.png",
             "rice_shower.png",
+            "rigantona.png",
             "riko_kashimoto.png",
+            "rose_kingdom.png",
+            "royce_and_royce.png",
+            "rulership.png",
+            "ryoka_tsurugi.png",
             "sakura_bakushin_o.png",
+            "sakura_chitose_o.png",
             "sakura_chiyono_o.png",
             "sakura_laural.png",
+            "samson_big.png",
             "sasami_anshinzawa.png",
+            "satono_crown.png",
             "satono_diamond.png",
             "seeking_the_pearl.png",
             "seiun_sky.png",
@@ -958,7 +1263,15 @@
             "silence_suzuka.png",
             "sirius_symboli.png",
             "smart_falcon.png",
+            "sonon_elfie.png",
+            "sounds_of_earth.png",
             "special_week.png",
+            "speed_symboli.png",
+            "st_2.png",
+            "st_lite.png",
+            "stay_gold.png",
+            "still_in_love.png",
+            "suger_lights.png",
             "super_creek.png",
             "sweep_tosho.png",
             "symboli_kris_s.png",
@@ -966,19 +1279,30 @@
             "taiki_shuttle.png",
             "tamamo_cross.png",
             "tanino_gimlet.png",
+            "tap_dance_city.png",
             "tazuna_hayakawa.png",
+            "titleholder.png",
             "tm_opera_o.png",
             "tokai_teio.png",
             "tosen_jordan.png",
+            "transcend.png",
             "tsurumaru_tsuyoshi.png",
+            "tucker_bryne.png",
             "twin_turbo.png",
+            "venus_paques.png",
+            "verxina.png",
+            "victoire_pisa.png",
+            "vivlos.png",
             "vodka.png",
+            "win_marilyn.png",
+            "win_variation.png",
             "winning_ticket.png",
             "wonder_Acute.png",
             "yaeno_muteki.png",
             "yamanin_zephyr.png",
             "yayoi_akikawa.png",
             "yukino_bijin.png",
+            "yunohana_bloom.png",
             "zenno_rob_roy.png",
         ];
 
@@ -994,7 +1318,15 @@
             "mr_c_b": "Mr. C.B.",
             "mejiro_mcqueen": "Mejiro McQueen",
             "tm_opera_o": "TM Opera O",
-            "wonder_acute": "Wonder Acute"
+            "wonder_acute": "Wonder Acute",
+            "air_missiah": "Air Messiah",
+            "casario": "Cesario",
+            "curren_bounquetd_or": "Curren Bouquetd'Or",
+            "gran_alegria": "Gran Alegria",
+            "mejiro_ramonu": "Mejiro Ramonu",
+            "north_fligh": "North Flight",
+            "sakura_laural": "Sakura Laurel",
+            "suger_lights": "Sugar Lights"
         };
 
         const ALLOWED_TAGS = new Set(["B", "STRONG", "I", "EM", "U", "S", "SPAN", "FONT", "BR", "DIV", "P", "SUB", "SUP", "SMALL"]);
@@ -1218,6 +1550,33 @@
                 .join(" ");
         }
 
+        // A few characters stay out of the list until the search text names them.
+        // Matching is case-insensitive and accepts any of these spellings.
+        const SEARCH_ONLY_ICONS = {
+            "mill_wakaba": ["Mill", "Wakaba", "Mill Wakaba", "Osaichi", "George", "Osaichi George"]
+        };
+
+        // True when the search text is one of the search-only character's names, typed
+        // in full (case-insensitive, extra spaces ignored).
+        function isSearchOnlyAlias(file, query) {
+            const base = String(file || "").replace(/\.[^.]+$/, "").toLowerCase();
+            const names = SEARCH_ONLY_ICONS[base];
+            if (!names) return false;
+            const q = (query || "").trim().replace(/\s+/g, " ").toLowerCase();
+            if (!q) return false;
+            return names.some((name) => name.toLowerCase() === q);
+        }
+
+        // True when the file belongs to a search-only character and the current query
+        // does not name her. Her entries are hidden from both pickers otherwise.
+        // One of her names has to be typed in full, so partial words like "wak" or
+        // "osa" keep her hidden.
+        function isSearchOnlyHidden(file, query) {
+            const base = String(file || "").replace(/\.[^.]+$/, "").toLowerCase();
+            if (!SEARCH_ONLY_ICONS[base]) return false;
+            return !isSearchOnlyAlias(file, query);
+        }
+
         // "Selection" first (with its default icon), then every character icon
         function iconPresets() {
             return [
@@ -1283,7 +1642,9 @@
 
             const presets = iconPresets();
             const matches = presets.filter((preset) => {
+                if (isSearchOnlyHidden(preset.file, query)) return false;
                 if (!query) return true;
+                if (isSearchOnlyAlias(preset.file, query)) return true;
                 return preset.name.toLowerCase().includes(query) || preset.file.toLowerCase().includes(query);
             });
 
@@ -1327,14 +1688,16 @@
             const searchEl = document.getElementById("eventIconSearch");
             const query = ((searchEl && searchEl.value) || "").trim().toLowerCase();
             const matches = CHARACTER_EVENT_ICONS.filter((file) => {
+                if (isSearchOnlyHidden(characterChatIconFile(file), query)) return false;
                 if (!query) return true;
-                return file.toLowerCase().includes(query) || iconDisplayName(file).toLowerCase().includes(query);
+                if (isSearchOnlyAlias(characterChatIconFile(file), query)) return true;
+                return file.toLowerCase().includes(query) || eventIconDisplayName(file).toLowerCase().includes(query);
             });
 
             container.innerHTML = "";
             const fragment = document.createDocumentFragment();
             matches.forEach((file) => {
-                const name = iconDisplayName(file);
+                const name = eventIconDisplayName(file);
                 const item = document.createElement("button");
                 item.type = "button";
                 item.className = "icon-picker-item" + (file === activeEventIconFile ? " selected" : "");
@@ -1364,17 +1727,17 @@
 
         const scheduleEventIconSearch = debounce(() => renderEventIconPicker(), 150);
 
-        // The event art is a full character, so keep only the upper two thirds: a
+        // The event art is a full character, so keep only the upper third: a
         // square crop centred inside that area. The square frame is filled without
         // squashing her, and the gold border is untouched.
-        function cropEventIconTopTwoThirds(src) {
+        function cropEventIconTopThird(src) {
             return new Promise((resolve) => {
                 const img = new Image();
                 img.onload = () => {
                     try {
                         const w = img.naturalWidth || img.width;
                         const h = img.naturalHeight || img.height;
-                        const cropHeight = Math.max(1, Math.floor((h * 2) / 3));
+                        const cropHeight = Math.max(1, Math.floor(h / 3));
                         const side = Math.min(w, cropHeight);
                         const sx = Math.max(0, (w - side) / 2);
                         const canvas = document.createElement("canvas");
@@ -1395,16 +1758,64 @@
             });
         }
 
-        // Chat icons are the same character names, though a few differ in case.
+        // A few event art files use a different spelling than their chat icon.
+        const EVENT_ICON_ALIASES = {
+            "air_messiah": "air_missiah",
+            "cesario": "casario",
+            "curren_bouquetdor": "curren_bounquetd_or",
+            "north_flight": "north_fligh",
+            "sakura_laurel": "sakura_laural"
+        };
+
+        // Event art often names an outfit after the character ("special_week_summer",
+        // "sakura_laurel_new_year"). Variations of the same character share her chat icon:
+        // the extra words are removed until a chat icon matches.
+        function characterChatIconFile(file) {
+            const base = (name) => name.replace(/\.[^.]+$/, "").toLowerCase();
+            const name = base(file);
+            const findByBase = (wanted) => CHARACTER_ICONS.find((f) => base(f) === wanted);
+
+            const exact = findByBase(name);
+            if (exact) return exact;
+
+            const aliased = EVENT_ICON_ALIASES[name] && findByBase(EVENT_ICON_ALIASES[name]);
+            if (aliased) return aliased;
+
+            const prefix = CHARACTER_ICONS
+                .filter((f) => name.startsWith(base(f) + "_"))
+                .sort((a, b) => base(b).length - base(a).length)[0];
+            if (prefix) return prefix;
+
+            let stem = name;
+            while (stem.includes("_")) {
+                stem = stem.slice(0, stem.lastIndexOf("_"));
+                const match = findByBase(EVENT_ICON_ALIASES[stem] || stem);
+                if (match) return match;
+            }
+            return file;
+        }
+
         function characterChatIcon(file) {
-            const base = file.replace(/\.[^.]+$/, "").toLowerCase();
-            const match = CHARACTER_ICONS.find((f) => f.replace(/\.[^.]+$/, "").toLowerCase() === base);
-            return CHARACTER_ICONS_DIR + (match || file);
+            return CHARACTER_ICONS_DIR + characterChatIconFile(file);
+        }
+
+        // Event art names an outfit after the character ("k_s_miracle_autumn"), so the
+        // picker shows the character's proper name followed by the variation.
+        function eventIconDisplayName(file) {
+            const chatFile = characterChatIconFile(file);
+            const stem = file.replace(/\.[^.]+$/, "").toLowerCase().split("_");
+            const root = chatFile.replace(/\.[^.]+$/, "").toLowerCase().split("_");
+            const variation = stem.slice(root.length).join(" ").replace(/(^| )[a-z]/g, (m) => m.toUpperCase());
+            return variation ? iconDisplayName(chatFile) + " " + variation : iconDisplayName(chatFile);
         }
 
         async function applyEventCharacterIcon(file) {
             const requestId = ++eventIconRequest;
-            const cropped = await cropEventIconTopTwoThirds(CHARACTER_EVENT_ICONS_DIR + file);
+            // Mill Wakaba's portrait is used as it is: the whole picture, no square crop.
+            const uncropped = String(file).replace(/\.[^.]+$/, "").toLowerCase() === "mill_wakaba";
+            const cropped = uncropped
+                ? CHARACTER_EVENT_ICONS_DIR + file
+                : await cropEventIconTopThird(CHARACTER_EVENT_ICONS_DIR + file);
             if (requestId !== eventIconRequest) return; // a newer pick won
 
             setEventImage(cropped, file);
@@ -1417,7 +1828,7 @@
                 char = { id: charCount++, isCustomImg: false };
                 characters.push(char);
             }
-            char.name = iconDisplayName(file);
+            char.name = iconDisplayName(characterChatIconFile(file));
             char.image = characterChatIcon(file);
             char.isCustomImg = false;
             char.isFullIcon = true;
@@ -1934,7 +2345,6 @@
             let isCustomImg = !!raw.isCustomImg;
             let isFullIcon = !!raw.isFullIcon;
 
-            // Saves made before the default images were removed
             if (!isCustomImg && /(MsgIcon|EventIcon)\.png$/i.test(image)) {
                 image = DEFAULT_PNG;
                 isFullIcon = false;
@@ -1982,7 +2392,6 @@
             const seenIds = new Set();
             if (Array.isArray(data.messages)) {
                 messages = data.messages.map(normalizeMessage).map((msg) => {
-                    // Old saves could contain duplicate ids: clear them for renumbering
                     if (!msg.id || seenIds.has(msg.id)) msg.id = 0;
                     seenIds.add(msg.id);
                     return msg;
@@ -2080,7 +2489,8 @@
             .message-actions { display: none !important; }
             .white-card-wrapper { height: auto !important; flex: none !important; }
             .chat-body { overflow: visible !important; }
-            .x-link, .discord-link { display: none !important; }
+            .x-link { display: none !important; }
+            .discord-link { display: none !important; }
         `;
 
         function prepareFittedImages(scale) {
