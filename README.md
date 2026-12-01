@@ -1,6 +1,6 @@
 # UmaLogger
 
-A browser-only editor for building **Uma Musume-style chat logs**. Set the event header, pick your chatters, write the dialogue, and export the finished log as a PNG, JPG or PDF — or save it as a project file and come back to it later.
+A browser-only editor for building **Umamusume-style chat logs**. Set the event header, pick your chatters, write the dialogue, and export the finished log as a PNG, JPG or PDF — or save it as a project file and come back to it later.
 
 There is no account, no server and no build step. `index.html` is the whole application, and everything you type stays in your browser.
 
@@ -15,7 +15,7 @@ There is no account, no server and no build step. `index.html` is the whole appl
 ### Event header
 - Custom event title that updates the preview as you type.
 - Optional event image — upload your own, or clear it to show the empty icon slot.
-- **Character Event**: pick one character from the event-art catalogue. The **upper two thirds** of her artwork are cropped into the event icon slot, the square gold frame stays exactly as it is, and she is automatically added to the talkers with her chat icon. Only one Character Event character can be chosen at a time: selecting a different one updates that talker in place (messages included) instead of adding another.
+- **Character Event**: pick one character from the event-art catalogue and she is automatically added to the talkers with her chat icon. Only one Character Event character can be chosen at a time: selecting a different one updates that talker in place (messages included) instead of adding another.
 
 ### Chatters
 - **176 built-in chat icons** in a searchable picker with match highlighting. Clicking an icon adds that character as a talker; clicking someone already in the list selects them instead of duplicating them.
@@ -35,23 +35,14 @@ There is no account, no server and no build step. `index.html` is the whole appl
 
 ### Saving and exporting
 - **Autosave** keeps the current session in `localStorage` and offers to restore it on your next visit.
-- **Save Project / Load Project** store the whole log — event, chatters, icons, messages — as JSON.
+- **Save Project / Load Project** store the whole log — event, chatters, icons, messages — as JSON (save files that can be loaded).
 - **PNG, JPG (95% quality) and PDF** exports render the preview at 2× resolution.
 - Files are saved wherever you choose through the browser's save picker, with a normal download as the fallback.
 - Exports contain only the log card: editing controls, message action buttons and the page credit link are excluded.
 
 ## Quick start
 
-Download or clone this repository, then open `index.html` in a current browser.
-
-Opening the file directly works, but serving the folder locally is recommended:
-
-```bash
-python -m http.server 8000
-# then open http://localhost:8000
-```
-
-Serving over HTTP matters for **Character Event**: browsers block reading pixels from local `file://` images, so on a direct file open the event art is shown whole instead of cropped to its upper two thirds. Everything else works either way.
+Access Umalogger with this link: detarame247.github.io/uma_logger/
 
 ## How to use it
 
@@ -106,7 +97,7 @@ Both `icons.json` files are convenience catalogues: if they cannot be fetched, t
 
 - Built by [@Detarame247](https://x.com/Detarame247).
 - Image rendering for exports by [html2canvas](https://html2canvas.hertzen.com/); PDF generation by [jsPDF](https://github.com/parallax/jsPDF).
-- Uma Musume Pretty Derby and its characters are © Cygames, Inc. This is an unofficial fan tool, not affiliated with or endorsed by Cygames.
+- Umamusume Pretty Derby and its characters are © Cygames, Inc. This is an unofficial fan tool, not affiliated with or endorsed by Cygames.
 
 ## License
 
